@@ -1,0 +1,6 @@
+@extends('shop.layout')
+@section('title', 'Thực đơn')
+@section('content')
+<section class="page-intro shop-container"><p class="breadcrumb"><a href="{{ route('home') }}">Trang chủ</a> <span aria-hidden="true">/</span> Thực đơn</p><h1>Chọn món cho buổi sáng</h1><p>Ngọt một chút, mặn một chút, thêm ly nước bạn thích. Giá và món dưới đây chỉ là dữ liệu mẫu.</p></section>
+<section class="shop-container menu-section"><div class="menu-toolbar"><div class="category-filters" role="group" aria-label="Lọc thực đơn"><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tất cả</button><button class="filter-button" type="button" data-filter="Bữa sáng" aria-pressed="false">Bữa sáng</button><button class="filter-button" type="button" data-filter="Bánh ngọt" aria-pressed="false">Bánh ngọt</button><button class="filter-button" type="button" data-filter="Thức uống" aria-pressed="false">Thức uống</button></div><span class="menu-count" data-menu-count>{{ count($products) }} món</span></div><div class="product-grid">@foreach($products as $product)<div data-product-category="{{ $product['category'] }}"><x-shop.product-card :product="$product" heading-level="h2" /></div>@endforeach</div><p class="empty-filter" data-empty-filter hidden>Chưa có món trong nhóm này.</p></section>
+@endsection

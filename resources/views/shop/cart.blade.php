@@ -1,0 +1,5 @@
+@extends('shop.layout')
+@section('title', 'Giỏ hàng')
+@section('content')
+<section class="shop-container cart-page"><p class="breadcrumb"><a href="{{ route('home') }}">Trang chủ</a> <span aria-hidden="true">/</span> Giỏ hàng</p><h1>Giỏ hàng của bạn</h1><p class="page-subtitle">Các món ở đây được lưu trong trình duyệt. Đây chỉ là bản demo.</p><div class="cart-layout"><div><div data-cart-items></div><div class="cart-empty" data-cart-empty hidden><h2>Giỏ hàng đang trống</h2><p>Có vài món ngon đang đợi bạn trong thực đơn.</p><x-shop.button :href="route('menu')">Đi chọn món</x-shop.button></div></div><aside class="order-summary" data-cart-summary><h2>Tóm tắt đơn mẫu</h2><div class="summary-row"><span>Tạm tính</span><strong data-cart-subtotal>0₫</strong></div><div class="summary-row"><span>Phí giao hàng</span><span>Chưa tính</span></div><div class="summary-total"><span>Tổng tạm tính</span><strong data-cart-total>0₫</strong></div><p>Giá hiển thị chỉ để minh họa. Không có đơn hàng thật được tạo.</p><x-shop.button :href="route('checkout')" class="summary-checkout">Tiếp tục tới thanh toán demo</x-shop.button></aside></div></section>
+@endsection
