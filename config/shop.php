@@ -1,6 +1,25 @@
 <?php
 
 return [
+    'categories' => [
+        ['slug' => 'bua-sang', 'name' => 'Bữa sáng', 'description' => 'Món mặn và bánh ấm để bắt đầu ngày mới.', 'image' => 1],
+        ['slug' => 'banh-ngot', 'name' => 'Bánh ngọt', 'description' => 'Những chiếc bánh cho một khoảng nghỉ dịu dàng.', 'image' => 0],
+        ['slug' => 'thuc-uong', 'name' => 'Thức uống', 'description' => 'Cà phê và đồ uống đi cùng bữa sáng.', 'image' => 5],
+        ['slug' => 'qua-tang', 'name' => 'Quà tặng', 'description' => 'Món nhỏ gửi cho người bạn nghĩ tới.', 'image' => 4],
+    ],
+    'fulfillmentMethods' => [
+        ['slug' => 'delivery', 'name' => 'Giao trong ngày', 'description' => 'Chọn món và nhập địa chỉ trong bước demo.'],
+        ['slug' => 'pickup', 'name' => 'Nhận tại quán', 'description' => 'Chọn điểm nhận và khung giờ minh họa.'],
+        ['slug' => 'preorder', 'name' => 'Đặt trước', 'description' => 'Chọn ngày nhận cho một dịp sắp tới.'],
+        ['slug' => 'nationwide', 'name' => 'Giao xa', 'description' => 'Khám phá một luồng gửi quà và bánh đường xa mẫu.'],
+        ['slug' => 'catering', 'name' => 'Catering', 'description' => 'Lên yêu cầu cho một buổi gặp gỡ.'],
+        ['slug' => 'gifting', 'name' => 'Quà tặng', 'description' => 'Chọn món hoặc thẻ quà tặng gửi đi.'],
+    ],
+    'stores' => [
+        ['slug' => 'bep-som-trung-tam', 'name' => 'Bếp Sớm Trung tâm', 'region' => 'Trung tâm', 'address' => 'Địa chỉ minh họa · Quận 1, TP. Hồ Chí Minh', 'hours' => '07:00–18:00', 'note' => 'Điểm nhận mẫu; chưa có cửa hàng hoạt động.'],
+        ['slug' => 'bep-som-ven-song', 'name' => 'Bếp Sớm Ven sông', 'region' => 'Ven sông', 'address' => 'Địa chỉ minh họa · TP. Thủ Đức, TP. Hồ Chí Minh', 'hours' => '07:30–17:30', 'note' => 'Điểm nhận mẫu; chưa có cửa hàng hoạt động.'],
+        ['slug' => 'bep-som-phia-tay', 'name' => 'Bếp Sớm Phía Tây', 'region' => 'Phía Tây', 'address' => 'Địa chỉ minh họa · Quận 6, TP. Hồ Chí Minh', 'hours' => '08:00–18:00', 'note' => 'Điểm nhận mẫu; chưa có cửa hàng hoạt động.'],
+    ],
     'products' => [
         ['slug' => 'croissant-bo', 'name' => 'Croissant bơ', 'category' => 'Bánh ngọt', 'price' => 42000, 'image' => 0, 'description' => 'Từng lớp bột mỏng vàng giòn, thơm bơ và mềm ở giữa. Một chiếc bánh hợp với buổi sáng chậm rãi.', 'note' => 'Ngon hơn khi dùng cùng cà phê nóng.', 'ingredients' => 'Bột mì, bơ'],
         ['slug' => 'banh-mi-trung', 'name' => 'Bánh mì trứng', 'category' => 'Bữa sáng', 'price' => 49000, 'image' => 1, 'description' => 'Bánh mì giòn với trứng ốp la, rau thơm và đồ chua. Một bữa sáng gọn mà đủ đầy.', 'note' => 'Dùng ngay để giữ lớp vỏ giòn.', 'ingredients' => 'Bánh mì, trứng, rau thơm, đồ chua'],
@@ -8,5 +27,41 @@ return [
         ['slug' => 'banh-ngan-pho-mai', 'name' => 'Bánh ngàn lớp phô mai', 'category' => 'Bữa sáng', 'price' => 56000, 'image' => 3, 'description' => 'Vỏ bánh ngàn lớp nướng vàng, bên trong có phô mai và thịt nguội béo nhẹ.', 'note' => 'Ăn ấm để cảm nhận rõ lớp vỏ giòn.', 'ingredients' => 'Bột mì, phô mai, thịt nguội'],
         ['slug' => 'toast-mut-dau', 'name' => 'Toast mứt dâu', 'category' => 'Bánh ngọt', 'price' => 39000, 'image' => 4, 'description' => 'Lát bánh mì nướng phủ mứt dâu và dâu tươi, vị ngọt vừa phải.', 'note' => 'Phù hợp cho một bữa sáng nhẹ.', 'ingredients' => 'Bánh mì, mứt dâu, dâu tươi'],
         ['slug' => 'ca-phe-sua-da', 'name' => 'Cà phê sữa đá', 'category' => 'Thức uống', 'price' => 35000, 'image' => 5, 'description' => 'Cà phê đậm vị hòa cùng sữa và đá mát lạnh, một ly quen thuộc để bắt đầu ngày mới.', 'note' => 'Dùng lạnh.', 'ingredients' => 'Cà phê, sữa, đá'],
+        ['slug' => 'croissant-hanh-nhan', 'name' => 'Croissant hạnh nhân', 'category' => 'Bánh ngọt', 'price' => 52000, 'image' => 0, 'description' => 'Lớp bánh bơ giòn cùng nhân hạnh nhân dịu ngọt.', 'note' => 'Dùng ngon khi còn ấm.', 'ingredients' => 'Bột mì, bơ, hạnh nhân'],
+        ['slug' => 'banh-mi-pho-mai', 'name' => 'Bánh mì phô mai', 'category' => 'Bữa sáng', 'price' => 54000, 'image' => 3, 'description' => 'Bánh nướng vàng với lớp phô mai mềm và thơm.', 'note' => 'Nên dùng ấm.', 'ingredients' => 'Bột mì, phô mai, bơ'],
+        ['slug' => 'banh-que-mat-ong', 'name' => 'Bánh quế mật ong', 'category' => 'Bánh ngọt', 'price' => 47000, 'image' => 2, 'description' => 'Bánh cuộn mềm với quế và chút mật ong.', 'note' => 'Hợp cùng cà phê.', 'ingredients' => 'Bột mì, quế, mật ong'],
+        ['slug' => 'toast-dau-kem', 'name' => 'Toast dâu kem', 'category' => 'Quà tặng', 'price' => 59000, 'image' => 4, 'description' => 'Một lát toast ngọt với dâu và lớp kem nhẹ.', 'note' => 'Dùng trong ngày.', 'ingredients' => 'Bánh mì, dâu, kem sữa'],
+        ['slug' => 'toast-bo-mat-ong', 'name' => 'Toast bơ mật ong', 'category' => 'Bữa sáng', 'price' => 44000, 'image' => 4, 'description' => 'Toast giòn, bơ mềm và mật ong vừa đủ.', 'note' => 'Dùng ngay sau khi nướng.', 'ingredients' => 'Bánh mì, bơ, mật ong'],
+        ['slug' => 'ca-phe-sua-nong', 'name' => 'Cà phê sữa nóng', 'category' => 'Thức uống', 'price' => 35000, 'image' => 5, 'description' => 'Ly cà phê sữa ấm cho buổi sáng chậm.', 'note' => 'Dùng nóng.', 'ingredients' => 'Cà phê, sữa'],
+    ],
+    'variants' => [
+        ['slug' => 'standard', 'name' => 'Tiêu chuẩn', 'priceAdjustment' => 0],
+        ['slug' => 'gift-wrap', 'name' => 'Gói quà', 'priceAdjustment' => 12000],
+    ],
+    'pages' => [
+        ['slug' => 'cau-hoi-thuong-gap', 'title' => 'Câu hỏi thường gặp', 'lead' => 'Thông tin về cách sử dụng bản demo Bếp Sớm.', 'sections' => [['title' => 'Tôi có thể đặt hàng thật không?', 'body' => 'Chưa. Các form và xác nhận trên website chỉ minh họa cho luồng đặt món.'], ['title' => 'Giá và thành phần đã được xác minh chưa?', 'body' => 'Chưa. Tên món, giá và thành phần là dữ liệu mẫu cho đồ án.'], ['title' => 'Thẻ quà tặng có giá trị sử dụng không?', 'body' => 'Không. Bản xem trước và xác nhận thẻ chỉ là demo.']]],
+        ['slug' => 'chinh-sach', 'title' => 'Chính sách demo', 'lead' => 'Giới hạn của trải nghiệm mẫu.', 'sections' => [['title' => 'Đơn hàng và thanh toán', 'body' => 'Không có giao dịch, đơn hàng, email hay SMS thật được tạo.'], ['title' => 'Dữ liệu biểu mẫu', 'body' => 'Thông tin cá nhân trong form demo không được lưu vào localStorage hoặc gửi đến máy chủ.']]],
+        ['slug' => 'hop-tac', 'title' => 'Hợp tác và nhượng quyền', 'lead' => 'Bếp Sớm hiện là dự án giao diện, chưa nhận hợp tác thương mại.', 'sections' => [['title' => 'Tìm hiểu mô hình', 'body' => 'Trang này minh họa vị trí của luồng hợp tác trong điều hướng.'], ['title' => 'Trao đổi về bản demo', 'body' => 'Bạn có thể thử biểu mẫu liên hệ theo chủ đề.']]],
+        ['slug' => 'ban-si', 'title' => 'Bán sỉ', 'lead' => 'Giới thiệu mẫu cho nhu cầu số lượng lớn.', 'sections' => [['title' => 'Yêu cầu mẫu', 'body' => 'Dùng form catering để mô tả số lượng, ngày và loại sự kiện.']]],
+        ['slug' => 'tin-tuc', 'title' => 'Tin từ Bếp Sớm', 'lead' => 'Các ghi chú minh họa về món bánh và buổi sáng.', 'sections' => [['title' => 'Bánh mới trong thực đơn mẫu', 'body' => 'Khám phá các món trong danh mục bánh ngọt.']]],
+        ['slug' => 'dong-gop', 'title' => 'Đóng góp cộng đồng', 'lead' => 'Chưa có chương trình đóng góp hoặc quyên góp thật.', 'sections' => [['title' => 'Trải nghiệm mẫu', 'body' => 'Trang này thể hiện cách Bếp Sớm sẽ giới thiệu một chương trình khi được triển khai.']]],
+        ['slug' => 'tuyen-dung', 'title' => 'Tuyển dụng', 'lead' => 'Bếp Sớm chưa tuyển dụng vì đây là giao diện đồ án.', 'sections' => [['title' => 'Tìm hiểu thêm', 'body' => 'Đọc câu chuyện Bếp Sớm để biết về ý tưởng của dự án.']]],
+        ['slug' => 'lop-lam-banh', 'title' => 'Lớp làm bánh', 'lead' => 'Bản xem trước cho một hoạt động trải nghiệm tại bếp.', 'sections' => [['title' => 'Lịch lớp', 'body' => 'Hiện chưa có lịch hoặc chỗ học thật để đăng ký.']]],
+        ['slug' => 'tro-nang-tiep-can', 'title' => 'Trợ năng và tiếp cận', 'lead' => 'Bếp Sớm hướng đến trải nghiệm có thể dùng bằng bàn phím và trình đọc màn hình.', 'sections' => [['title' => 'Góp ý', 'body' => 'Nếu gặp trở ngại trong bản demo, hãy dùng biểu mẫu liên hệ.']]],
+        ['slug' => 'qua-tang-doanh-nghiep', 'title' => 'Quà tặng doanh nghiệp', 'lead' => 'Gợi ý mẫu cho lời chúc gửi đến một nhóm người.', 'sections' => [['title' => 'Chọn hình thức', 'body' => 'Có thể xem thẻ quà tặng demo hoặc mô tả nhu cầu số lượng lớn trong form catering.']]],
+        ['slug' => 'su-kien', 'title' => 'Tiệc và sự kiện', 'lead' => 'Một khung tham khảo cho buổi gặp gỡ cùng Bếp Sớm.', 'sections' => [['title' => 'Chuẩn bị', 'body' => 'Chọn ngày, số khách và loại món trong biểu mẫu catering mẫu.']]],
+        ['slug' => 'san-pham-dong-goi', 'title' => 'Sản phẩm đóng gói', 'lead' => 'Mẫu nội dung cho dòng bánh mang đi và giao xa.', 'sections' => [['title' => 'Tình trạng', 'body' => 'Chưa có sản phẩm đóng gói hoặc vận chuyển thật. Khám phá luồng giao xa demo.']]],
+        ['slug' => 'diem-moi', 'title' => 'Điểm mới', 'lead' => 'Tổng quan các địa điểm minh họa của Bếp Sớm.', 'sections' => [['title' => 'Cửa hàng', 'body' => 'Danh sách cửa hàng hiện chỉ là dữ liệu mẫu, chưa có địa điểm hoạt động.']]],
+        ['slug' => 'moc-phat-trien', 'title' => 'Những mốc của Bếp Sớm', 'lead' => 'Đồ án đang ở giai đoạn frontend demo.', 'sections' => [['title' => 'Hiện tại', 'body' => 'Các bước đặt món và quà tặng hiện là trải nghiệm trình duyệt. Backend sẽ là giai đoạn tiếp theo.']]],
+        ['slug' => 'truyen-thong', 'title' => 'Thông tin truyền thông', 'lead' => 'Chưa có kênh báo chí hoặc tài liệu truyền thông thương mại.', 'sections' => [['title' => 'Liên hệ', 'body' => 'Dùng form liên hệ demo để thử gửi chủ đề trao đổi.']]],
+        ['slug' => 'quyen-rieng-tu', 'title' => 'Quyền riêng tư trong bản demo', 'lead' => 'Thông tin biểu mẫu không được gửi lên máy chủ.', 'sections' => [['title' => 'Lưu trữ tạm', 'body' => 'Giỏ hàng demo lưu tên món, giá, biến thể và số lượng trong localStorage. Form liên hệ, checkout, catering và thẻ quà tặng không lưu dữ liệu cá nhân.']]],
+        ['slug' => 'dieu-khoan', 'title' => 'Điều khoản sử dụng demo', 'lead' => 'Trang Bếp Sớm hiện là giao diện minh họa cho đồ án.', 'sections' => [['title' => 'Giới hạn', 'body' => 'Không có giao dịch, mã quà tặng, cửa hàng hay cam kết giao hàng thật.']]],
+    ],
+    'drafts' => [
+        'cartItem' => ['slug' => '', 'variant' => 'standard', 'variantName' => '', 'name' => '', 'price' => 0, 'image' => 0, 'quantity' => 1],
+        'orderDraft' => ['fulfillment_method' => 'delivery', 'items' => [], 'name' => '', 'phone' => '', 'address' => '', 'province' => '', 'postal_code' => '', 'delivery_time' => '', 'store' => '', 'pickup_date' => '', 'pickup_time' => '', 'note' => '', 'fee' => 0],
+        'cateringRequest' => ['name' => '', 'email' => '', 'phone' => '', 'event_type' => '', 'event_date' => '', 'guest_count' => 0, 'location' => '', 'menu_preferences' => '', 'notes' => ''],
+        'giftCardDraft' => ['design' => 'morning', 'amount' => 0, 'recipient_name' => '', 'sender_name' => '', 'message' => '', 'delivery_channel' => 'email', 'recipient_email' => '', 'recipient_phone' => '', 'send_when' => 'now', 'send_date' => ''],
+        'contactRequest' => ['topic' => '', 'name' => '', 'email' => '', 'message' => ''],
     ],
 ];

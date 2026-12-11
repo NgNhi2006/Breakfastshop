@@ -1,0 +1,5 @@
+@extends('shop.layout')
+@section('title', $store['name'])
+@section('content')
+<section class="shop-container info-page"><p class="breadcrumb"><a href="{{ route('home') }}">Trang chủ</a> / <a href="{{ route('location') }}">Cửa hàng</a> / {{ $store['name'] }}</p><div class="info-split"><div><h1>{{ $store['name'] }}</h1><p class="info-lead">{{ $store['note'] }}</p><dl class="store-facts"><dt>Khu vực</dt><dd>{{ $store['region'] }}</dd><dt>Địa chỉ</dt><dd>{{ $store['address'] }}</dd><dt>Giờ mẫu</dt><dd>{{ $store['hours'] }}</dd></dl><p>Hướng dẫn đường đi và liên hệ trực tiếp sẽ có khi địa điểm hoạt động thật. Đừng đến địa chỉ minh họa này để nhận món.</p><div class="store-actions"><a class="text-link" href="{{ route('fulfillment.show', 'delivery') }}">Giao trong ngày ↗</a><a class="text-link" href="{{ route('fulfillment.show', 'pickup') }}">Nhận tại quán ↗</a><a class="text-link" href="{{ route('catering') }}">Catering ↗</a><a class="text-link" href="{{ route('contact') }}">Liên hệ demo ↗</a></div></div><div class="info-image" role="img" aria-label="Không gian bếp minh họa của Bếp Sớm"></div></div></section>
+@endsection
