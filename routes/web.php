@@ -12,7 +12,7 @@ Route::get('/thuc-don', function (): View {
 })->name('menu');
 
 Route::get('/mon/{slug}', function (string $slug): View {
-    $product = collect(config('shop.products'))->firstWhere('slug', $slug);
+    $product = collect((array) config('shop.products'))->firstWhere('slug', $slug);
 
     abort_if($product === null, 404);
 
