@@ -1,4 +1,6 @@
 const storageKey = 'bep-som-demo-cart';
+const receiptKey = 'bep-som-demo-receipt';
+const receiptNames = { delivery: 'Giao hàng', pickup: 'Nhận tại quán', preorder: 'Đặt trước' };
 const formatPrice = (value) => `${new Intl.NumberFormat('vi-VN').format(value)}₫`;
 const readCart = () => {
     try {
@@ -40,6 +42,7 @@ const renderCart = () => {
     const summary = document.querySelector('[data-cart-summary]');
     empty.hidden = cart.length > 0;
     summary.hidden = cart.length === 0;
+    document.querySelector('[data-cart-receipt]').textContent = receiptNames[localStorage.getItem(receiptKey)] || receiptNames.delivery;
     container.replaceChildren();
     cart.forEach((item) => {
         const row = document.createElement('article');
@@ -66,12 +69,15 @@ const renderCheckout = () => {
     if (!container) return;
     const cart = readCart();
     container.replaceChildren();
+    document.querySelector('[data-checkout-empty]').hidden = cart.length > 0;
+    document.querySelector('.checkout-layout').hidden = cart.length === 0;
     if (!cart.length) {
         const empty = document.createElement('p');
         empty.textContent = 'Giỏ hàng đang trống. Hãy chọn món trước khi tiếp tục.';
         container.append(empty);
         document.querySelector('#demo-checkout-form button[type="submit"]').disabled = true;
     } else {
+        document.querySelector('#demo-checkout-form button[type="submit"]').disabled = false;
         cart.forEach((item) => {
             const row = document.createElement('div');
             row.className = 'checkout-item';
@@ -93,22 +99,61 @@ document.querySelector('[data-menu-toggle]')?.addEventListener('click', (event) 
     button.setAttribute('aria-label', expanded ? 'Mở menu' : 'Đóng menu');
     document.querySelector('#shop-navigation').classList.toggle('is-open', !expanded);
 });
+document.querySelector('[data-search-toggle]')?.addEventListener('click', (event) => {
+    const button = event.currentTarget;
+    const search = document.querySelector('#shop-search');
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.setAttribute('aria-label', expanded ? 'Mở tìm kiếm' : 'Đóng tìm kiếm');
+    search.hidden = expanded;
+    if (!expanded) search.querySelector('input').focus();
+});
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
         const button = document.querySelector('[data-menu-toggle]');
         button?.setAttribute('aria-expanded', 'false');
         button?.setAttribute('aria-label', 'Mở menu');
         document.querySelector('#shop-navigation')?.classList.remove('is-open');
+        document.querySelectorAll('.nav-categories[open]').forEach((entry) => { entry.open = false; });
+        const search = document.querySelector('#shop-search');
+        if (search && !search.hidden) {
+            search.hidden = true;
+            document.querySelector('[data-search-toggle]').setAttribute('aria-expanded', 'false');
+            document.querySelector('[data-search-toggle]').setAttribute('aria-label', 'Mở tìm kiếm');
+            document.querySelector('[data-search-toggle]').focus();
+        }
     }
 });
-document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach((entry) => { entry.classList.toggle('is-active', entry === button); entry.setAttribute('aria-pressed', String(entry === button)); });
+let activeFilter = 'all';
+const originalMenuOrder = new Map([...document.querySelectorAll('[data-product-category]')].map((entry, index) => [entry, index]));
+const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd');
+const updateMenu = () => {
+    const query = normalize(document.querySelector('[data-menu-search]')?.value.trim() || '');
+    const sort = document.querySelector('[data-menu-sort]')?.value || 'default';
+    document.querySelectorAll('[data-filter]').forEach((entry) => { const selected = entry.dataset.filter === activeFilter; entry.classList.toggle('is-active', selected); entry.setAttribute('aria-pressed', String(selected)); });
     let visible = 0;
-    document.querySelectorAll('[data-product-category]').forEach((entry) => { const show = filter === 'all' || entry.dataset.productCategory === filter; entry.hidden = !show; if (show) visible++; });
+    const entries = [...document.querySelectorAll('[data-product-category]')];
+    entries.forEach((entry) => { const show = (activeFilter === 'all' || entry.dataset.productCategory === activeFilter) && normalize(`${entry.dataset.productName} ${entry.dataset.productCategory}`).includes(query); entry.hidden = !show; if (show) visible++; });
+    entries.sort((a, b) => sort === 'default' ? originalMenuOrder.get(a) - originalMenuOrder.get(b) : sort === 'name' ? a.dataset.productName.localeCompare(b.dataset.productName, 'vi') : (Number(a.dataset.productPrice) - Number(b.dataset.productPrice)) * (sort === 'price-desc' ? -1 : 1));
+    document.querySelector('[data-menu-grid]').append(...entries);
     document.querySelector('[data-menu-count]').textContent = `${visible} món`;
     document.querySelector('[data-empty-filter]').hidden = visible > 0;
-}));
+};
+document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => { activeFilter = button.dataset.filter; updateMenu(); }));
+document.querySelector('[data-menu-search]')?.addEventListener('input', updateMenu);
+document.querySelector('[data-menu-sort]')?.addEventListener('change', updateMenu);
+document.querySelector('[data-clear-filters]')?.addEventListener('click', () => { activeFilter = 'all'; document.querySelector('[data-menu-search]').value = ''; document.querySelector('[data-menu-sort]').value = 'default'; updateMenu(); document.querySelector('[data-menu-search]').focus(); });
+if (document.querySelector('[data-menu-grid]')) {
+    const params = new URLSearchParams(location.search);
+    const group = params.get('nhom');
+    if ([...document.querySelectorAll('[data-filter]')].some((entry) => entry.dataset.filter === group)) activeFilter = group;
+    document.querySelector('[data-menu-search]').value = params.get('q') || '';
+    if (['delivery', 'pickup', 'preorder'].includes(params.get('nhan'))) localStorage.setItem(receiptKey, params.get('nhan'));
+    updateMenu();
+}
+const selectedDetailReceipt = [...document.querySelectorAll('input[name="detail-receipt"]')].find((input) => input.value === (localStorage.getItem(receiptKey) || 'delivery'));
+if (selectedDetailReceipt) selectedDetailReceipt.checked = true;
+document.querySelectorAll('input[name="detail-receipt"]').forEach((input) => input.addEventListener('change', () => { if (input.checked) { localStorage.setItem(receiptKey, input.value); announce('Đã chọn cách nhận món mẫu'); } }));
 document.querySelector('[data-quantity-minus]')?.addEventListener('click', () => { const output = document.querySelector('[data-quantity]'); output.textContent = Math.max(1, Number(output.textContent) - 1); });
 document.querySelector('[data-quantity-plus]')?.addEventListener('click', () => { const output = document.querySelector('[data-quantity]'); output.textContent = Math.min(20, Number(output.textContent) + 1); });
 document.querySelectorAll('[data-add-to-cart]').forEach((button) => button.addEventListener('click', () => {
@@ -121,20 +166,39 @@ document.querySelectorAll('[data-add-to-cart]').forEach((button) => button.addEv
     saveCart(cart);
     announce(`Đã thêm ${quantity} ${name} vào giỏ`);
 }));
-document.querySelectorAll('#demo-checkout-form input[required]').forEach((input) => input.addEventListener('input', () => {
+document.querySelectorAll('#demo-checkout-form input, #demo-checkout-form select').forEach((input) => ['input', 'change'].forEach((eventName) => input.addEventListener(eventName, () => {
     if (!input.validity.valid) return;
     input.removeAttribute('aria-invalid');
     input.removeAttribute('aria-describedby');
     input.parentElement.querySelector('[data-field-error]')?.remove();
-}));
+    if (input.form.checkValidity()) document.querySelector('[data-form-error]').hidden = true;
+})));
+const updateReceiptFields = () => {
+    const form = document.querySelector('#demo-checkout-form');
+    if (!form) return;
+    const choice = form.querySelector('input[name="receipt"]:checked').value;
+    localStorage.setItem(receiptKey, choice);
+    form.querySelector('[data-delivery-fields]').hidden = choice !== 'delivery';
+    form.querySelector('[data-pickup-fields]').hidden = choice === 'delivery';
+    form.querySelector('[data-schedule-fields]').hidden = choice === 'delivery';
+    form.elements.address.required = choice === 'delivery';
+    form.elements.pickup_date.required = choice !== 'delivery';
+    form.elements.pickup_time.required = choice !== 'delivery';
+    form.elements.pickup_date.min = new Date().toLocaleDateString('en-CA');
+};
+document.querySelectorAll('input[name="receipt"]').forEach((input) => input.addEventListener('change', updateReceiptFields));
+const storedReceipt = localStorage.getItem(receiptKey);
+const checkoutChoice = [...document.querySelectorAll('#demo-checkout-form input[name="receipt"]')].find((input) => input.value === storedReceipt);
+if (checkoutChoice) checkoutChoice.checked = true;
+updateReceiptFields();
 document.querySelector('#demo-checkout-form')?.addEventListener('submit', (event) => {
     event.preventDefault();
     const form = event.currentTarget;
     const error = document.querySelector('[data-form-error]');
     if (!form.checkValidity()) {
         error.hidden = false;
-        const messages = { name: 'Vui lòng nhập họ và tên.', phone: 'Vui lòng nhập số điện thoại hợp lệ.', address: 'Vui lòng nhập địa chỉ nhận món.' };
-        form.querySelectorAll('input[required]').forEach((input) => {
+        const messages = { name: 'Vui lòng nhập họ và tên.', phone: 'Vui lòng nhập số điện thoại hợp lệ.', address: 'Vui lòng nhập địa chỉ nhận món.', pickup_date: 'Vui lòng chọn ngày nhận món.', pickup_time: 'Vui lòng chọn khung giờ.' };
+        form.querySelectorAll('[required]').forEach((input) => {
             input.parentElement.querySelector('[data-field-error]')?.remove();
             if (input.validity.valid) return;
             const fieldError = document.createElement('span');

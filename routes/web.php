@@ -21,6 +21,9 @@ Route::get('/mon/{slug}', function (string $slug): View {
 
 Route::view('/gio-hang', 'shop.cart')->name('cart');
 Route::view('/thanh-toan', 'shop.checkout')->name('checkout');
+Route::view('/cau-chuyen', 'shop.story')->name('story');
+Route::view('/cua-hang', 'shop.location')->name('location');
+Route::view('/lien-he', 'shop.contact')->name('contact');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
