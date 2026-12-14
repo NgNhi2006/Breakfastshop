@@ -1,54 +1,5 @@
-<x-layouts::auth :title="__('Reset password')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Reset password')" :description="__('Please enter your new password below')" />
-
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
-
-        <form method="POST" action="{{ route('password.update') }}" class="flex flex-col gap-6">
-            @csrf
-            <!-- Token -->
-            <input type="hidden" name="token" value="{{ request()->route('token') }}">
-
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                value="{{ request('email') }}"
-                :label="__('Email')"
-                type="email"
-                required
-                autocomplete="email"
-            />
-
-            <!-- Password -->
-            <flux:input
-                name="password"
-                :label="__('Password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
-
-            <!-- Confirm Password -->
-            <flux:input
-                name="password_confirmation"
-                :label="__('Confirm password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Confirm password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
-
-            <div class="flex items-center justify-end">
-                <flux:button type="submit" variant="primary" class="w-full" data-test="reset-password-button">
-                    {{ __('Reset password') }}
-                </flux:button>
-            </div>
-        </form>
-    </div>
-</x-layouts::auth>
+@extends('shop.layout')
+@section('title', 'Đặt lại mật khẩu')
+@section('content')
+<section class="shop-container auth-page"><div class="auth-panel"><p class="breadcrumb"><a href="{{ route('login') }}">Đăng nhập</a> / Đặt lại mật khẩu</p><h1>Đặt lại mật khẩu</h1><p>Chọn mật khẩu mới cho tài khoản của bạn.</p><form method="POST" action="{{ route('password.update') }}" class="checkout-form">@csrf<input type="hidden" name="token" value="{{ request()->route('token') }}"><label>Email <input name="email" type="email" value="{{ old('email', request('email')) }}" autocomplete="email" required></label>@error('email')<span class="field-error" role="alert">Email hoặc liên kết đặt lại không hợp lệ.</span>@enderror<label>Mật khẩu mới <span class="password-field"><input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-password-toggle="reset-password" aria-label="Hiện mật khẩu">Hiện</button></span></label>@error('password')<span class="field-error" role="alert">Vui lòng chọn mật khẩu mới hợp lệ và khớp với phần xác nhận.</span>@enderror<label>Xác nhận mật khẩu <span class="password-field"><input id="reset-confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required><button type="button" data-password-toggle="reset-confirmation" aria-label="Hiện mật khẩu">Hiện</button></span></label><x-shop.button type="submit">Đặt lại mật khẩu</x-shop.button></form></div></section>
+@endsection

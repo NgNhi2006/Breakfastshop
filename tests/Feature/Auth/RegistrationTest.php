@@ -21,7 +21,18 @@ test('new users can register', function () {
     ]);
 
     $response->assertSessionHasNoErrors()
-        ->assertRedirect(route('dashboard', absolute: false));
+        ->assertRedirect(route('account', absolute: false));
 
     $this->assertAuthenticated();
+});
+
+test('registration rejects mismatched password confirmation', function () {
+    $this->post(route('register.store'), [
+        'name' => 'Lan',
+        'email' => 'lan@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'different',
+    ])->assertSessionHasErrors('password');
+
+    $this->assertGuest();
 });

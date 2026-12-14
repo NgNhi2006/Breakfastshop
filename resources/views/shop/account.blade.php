@@ -1,0 +1,5 @@
+@extends('shop.layout')
+@section('title', 'Tài khoản của tôi')
+@section('content')
+<section class="shop-container account-page"><p class="breadcrumb"><a href="{{ route('home') }}">Trang chủ</a> / Tài khoản</p><h1>Tài khoản của tôi</h1><div class="account-layout"><nav class="account-nav" aria-label="Tài khoản"><a href="{{ route('account') }}" aria-current="page">Tổng quan</a><a href="{{ route('profile.edit') }}">Thông tin cá nhân</a><a href="{{ route('security.edit') }}">Bảo mật</a><form method="POST" action="{{ route('logout') }}">@csrf<button type="submit">Đăng xuất</button></form></nav><div class="account-content"><h2>Chào {{ auth()->user()->name }}</h2><p>{{ auth()->user()->email }}</p><p>Hôm nay bạn muốn bắt đầu từ đâu?</p><div class="account-shortcuts"><a href="{{ route('menu') }}">Xem thực đơn <span>↗</span></a><a href="{{ route('cart') }}">Giỏ hàng <span>↗</span></a><a href="{{ route('profile.edit') }}">Sửa thông tin cá nhân <span>↗</span></a></div></div></div></section>
+@endsection

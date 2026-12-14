@@ -19,7 +19,7 @@ test('users can authenticate using the login screen', function () {
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('dashboard', absolute: false));
+        ->assertRedirect(route('account', absolute: false));
 
     $this->assertAuthenticated();
 });
@@ -35,6 +35,17 @@ test('users can not authenticate with invalid password', function () {
     $response->assertSessionHasErrorsIn('email');
 
     $this->assertGuest();
+});
+
+test('login returns users to their intended account page', function () {
+    $user = User::factory()->create();
+
+    $this->get(route('profile.edit'))->assertRedirect(route('login'));
+
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertRedirect(route('profile.edit'));
 });
 
 test('users with two factor enabled are redirected to two factor challenge', function () {

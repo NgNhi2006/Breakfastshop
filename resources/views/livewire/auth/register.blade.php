@@ -1,69 +1,18 @@
-<x-layouts::auth :title="__('Register')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Create an account')" :description="__('Enter your details below to create your account')" />
-
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
-
-        <form method="POST" action="{{ route('register.store') }}" class="flex flex-col gap-6">
-            @csrf
-            <!-- Name -->
-            <flux:input
-                name="name"
-                :label="__('Name')"
-                :value="old('name')"
-                type="text"
-                required
-                autofocus
-                autocomplete="name"
-                :placeholder="__('Full name')"
-            />
-
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
-                required
-                autocomplete="email"
-                placeholder="email@example.com"
-            />
-
-            <!-- Password -->
-            <flux:input
-                name="password"
-                :label="__('Password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
-
-            <!-- Confirm Password -->
-            <flux:input
-                name="password_confirmation"
-                :label="__('Confirm password')"
-                type="password"
-                required
-                autocomplete="new-password"
-                :placeholder="__('Confirm password')"
-                passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}"
-                viewable
-            />
-
-            <div class="flex items-center justify-end">
-                <flux:button type="submit" variant="primary" class="w-full" data-test="register-user-button">
-                    {{ __('Create account') }}
-                </flux:button>
-            </div>
-        </form>
-
-        <div class="space-x-1 rtl:space-x-reverse text-center text-sm text-zinc-600 dark:text-zinc-400">
-            <span>{{ __('Already have an account?') }}</span>
-            <flux:link :href="route('login')" wire:navigate>{{ __('Log in') }}</flux:link>
-        </div>
-    </div>
-</x-layouts::auth>
+@extends('shop.layout')
+@section('title', 'Đăng ký')
+@section('content')
+<section class="shop-container auth-page"><div class="auth-panel">
+    <p class="breadcrumb"><a href="{{ route('home') }}">Trang chủ</a> / Đăng ký</p><h1>Tạo tài khoản</h1><p>Chỉ cần vài thông tin để bắt đầu cùng Bếp Sớm.</p>
+    <form method="POST" action="{{ route('register.store') }}" class="checkout-form">@csrf
+        <label>Họ tên <input name="name" type="text" value="{{ old('name') }}" autocomplete="name" required autofocus @error('name') aria-invalid="true" @enderror></label>
+        @error('name') <span class="field-error" role="alert">Vui lòng nhập họ tên hợp lệ.</span> @enderror
+        <label>Email <input name="email" type="email" value="{{ old('email') }}" autocomplete="email" required @error('email') aria-invalid="true" @enderror></label>
+        @error('email') <span class="field-error" role="alert">Vui lòng nhập email hợp lệ và chưa được sử dụng.</span> @enderror
+        <label>Mật khẩu <span class="password-field"><input name="password" type="password" autocomplete="new-password" minlength="8" required id="register-password"><button type="button" data-password-toggle="register-password" aria-label="Hiện mật khẩu">Hiện</button></span></label>
+        @error('password') <span class="field-error" role="alert">Mật khẩu cần có ít nhất 8 ký tự và khớp với phần xác nhận.</span> @enderror
+        <label>Xác nhận mật khẩu <span class="password-field"><input name="password_confirmation" type="password" autocomplete="new-password" minlength="8" required id="register-confirmation"><button type="button" data-password-toggle="register-confirmation" aria-label="Hiện mật khẩu">Hiện</button></span></label>
+        @error('password_confirmation') <span class="field-error" role="alert">{{ $message }}</span> @enderror
+        <x-shop.button type="submit">Đăng ký</x-shop.button>
+    </form><p>Đã có tài khoản? <a class="text-link" href="{{ route('login') }}">Đăng nhập ↗</a></p>
+</div></section>
+@endsection

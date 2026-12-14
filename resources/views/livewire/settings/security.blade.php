@@ -3,11 +3,11 @@
 
     <flux:heading level="2" class="sr-only">{{ __('Security settings') }}</flux:heading>
 
-    <x-settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
+    <x-settings.layout heading="Bảo mật" subheading="Đổi mật khẩu để bảo vệ tài khoản của bạn.">
         <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6">
             <flux:input
                 wire:model="current_password"
-                :label="__('Current password')"
+                label="Mật khẩu hiện tại"
                 type="password"
                 required
                 autocomplete="current-password"
@@ -15,7 +15,7 @@
             />
             <flux:input
                 wire:model="password"
-                :label="__('New password')"
+                label="Mật khẩu mới"
                 type="password"
                 required
                 autocomplete="new-password"
@@ -24,7 +24,7 @@
             />
             <flux:input
                 wire:model="password_confirmation"
-                :label="__('Confirm password')"
+                label="Xác nhận mật khẩu"
                 type="password"
                 required
                 autocomplete="new-password"
@@ -33,9 +33,10 @@
             />
 
             <div class="flex items-center gap-4">
-                <flux:button variant="primary" type="submit" data-test="update-password-button">{{ __('Save') }}</flux:button>
+                <flux:button variant="primary" type="submit" data-test="update-password-button">Lưu mật khẩu</flux:button>
             </div>
         </form>
+        <p class="mt-4"><a class="text-link" href="{{ route('password.request') }}">Quên mật khẩu? ↗</a></p>
 
         @if ($canManageTwoFactor)
             <section class="mt-12">

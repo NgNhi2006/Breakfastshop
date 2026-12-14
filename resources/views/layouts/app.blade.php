@@ -1,5 +1,1 @@
-<x-layouts::app.sidebar :title="$title ?? null">
-    <flux:main>
-        {{ $slot }}
-    </flux:main>
-</x-layouts::app.sidebar>
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f1e7"><title>{{ $title ?? 'Tài khoản' }} · Bếp Sớm</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">@vite(['resources/css/app.css', 'resources/js/app.js'])@fluxAppearance</head><body class="shop" @auth data-cart-user="{{ auth()->id() }}" @endauth><a class="skip-link" href="#main">Bỏ qua điều hướng</a><x-shop.header /><main id="main" class="shop-container account-page">{{ $slot }}</main><x-shop.footer />@fluxScripts</body></html>

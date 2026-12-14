@@ -27,13 +27,13 @@ Route::get('/mon/{slug}', function (string $slug): View {
     return view('shop.product', ['product' => $product, 'products' => config('shop.products')]);
 })->name('product.show');
 
-Route::view('/gio-hang', 'shop.cart')->name('cart');
+Route::view('/gio-hang', 'shop.cart')->middleware('auth')->name('cart');
 Route::get('/thanh-toan/{method?}', function (?string $method = null): View {
     $method ??= 'delivery';
     abort_unless(in_array($method, ['delivery', 'pickup', 'preorder', 'nationwide'], true), 404);
 
     return view('shop.checkout-flow', ['method' => $method, 'stores' => config('shop.stores')]);
-})->name('checkout');
+})->middleware('auth')->name('checkout');
 Route::view('/cau-chuyen', 'shop.story')->name('story');
 Route::get('/cua-hang', fn (): View => view('shop.location', ['stores' => config('shop.stores')]))->name('location');
 Route::get('/cua-hang/{slug}', function (string $slug): View {
@@ -60,7 +60,9 @@ Route::get('/thong-tin/{slug}', function (string $slug): View {
 })->name('information.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::redirect('dashboard', '/tai-khoan')->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
+
+Route::view('/tai-khoan', 'shop.account')->middleware('auth')->name('account');
